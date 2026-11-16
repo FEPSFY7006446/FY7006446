@@ -84,7 +84,8 @@ active learning and traditional machine learning approaches. Our results show th
 
 <h3 id="Introduction">Introduction</h3>
 <p class="ex1">
-<pre>
+<div id="Introduction_InText">
+ <pre>
  Active Learning (Angluin, 1988, Cohn et al., 1994) is a paradigm where a concept is learnt by an intelligent machine through the
 interaction of an oracle with the machine system, over a sequence of learning epochs. A distinctive component in an active system
 is the querying strategy, used to sample candidate training instances from a pool and evaluate them for informativeness,
@@ -97,15 +98,19 @@ process is to achieve an efficient, incremental advancement of learning at each 
 stopping criterion has been met, such as reaching a stage where information from the selected instances is contrary to the
 model, causing the classifier confidence to drop, as in Vlachos (2008).
   </pre>
+</div>
   </p>
 
   <hr>
 
  <h3 id="Analysis and discussion">Analysis and discussion</h3>
- <p>
+ <div id="Analysis_InText">
+  <p>
   Bridge deck repair durability is the subject of much recent research such as in
-  <a href="https://www.icevirtuallibrary.com/doi/full/10.1680/jbren.21.00034">Toshihiko et al (2023). </a>
- </p>
+  <a href="https://www.icevirtuallibrary.com/doi/full/10.1680/jbren.21.00034"
+   >Toshihiko et al (2023).</a>
+  </p>
+ </div>
 
  Table 1: Data on cost and lifespan of bridge repairs
  <table>
@@ -225,12 +230,18 @@ model, causing the classifier confidence to drop, as in Vlachos (2008).
 <p id="totalWordCount"></p>
 <hr>
 <script>
-  // Function to calculate and display word count for a specified section
+ // Function to calculate and display word count for a specified section
   function displayWordCount(sectionId, outputId) {
+    // Get the element from the specified section
+    const element = document.getElementById(sectionId);
+    // Return 0 if the section is missing to prevent errors
+    if (!element) return 0;
     // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
+    const text = element.textContent.trim();
+    // Return 0 if the section is empty
+    if (text === "") return 0;
     // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
+    const wordArray = text.split(/\s+/);
     // Count the words
     const wordCount = wordArray.length;
     // Return the word count for summing purposes
