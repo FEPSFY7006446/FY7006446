@@ -266,5 +266,20 @@ by reducing harmful exhaust emissions, but switching fuels alone does not guaran
   // Run the function for specific sections and display total count when the page loads
   window.onload = displayTotalWordCount;
 </script>
+<script>
+  const colours = ["#f1edfb", "#ffffff"]; // lavender and white
+
+  document.querySelectorAll("body > h3").forEach((heading, i) => {
+    const box = document.createElement("div");
+    box.style.cssText = `background:${colours[i % 2]}; padding:10px 24px;`;
+    heading.before(box);
+    box.append(heading);
+    const stop = ["H3", "HR", "SCRIPT"];
+    while (box.nextSibling && !stop.includes(box.nextSibling.nodeName)
+           && box.nextSibling.id !== "last-updated") {
+      box.append(box.nextSibling);
+    }
+  });
+</script>
  </html>
 
