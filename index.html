@@ -188,53 +188,77 @@ by reducing harmful exhaust emissions, but switching fuels alone does not guaran
   <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
   </video>
 
-<div id="last-updated">Loading last update time...</div>
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modified Time
-</button>
-<script>
-    async function getLastUpdatedTime() {
-        const username = 'FEPSFY7006446';
-        const repo = 'FY7006446';
-       
-        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-        try {
-            const response = await fetch(url, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/vnd.github.v3+json',
+     <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Last Updated Time</title>
+</head>
+<body>
+
+    <div id="last-updated" style="text-align: center; margin-top: 20px;">Loading last update time...</div>
+
+    <!-- Verify Button -->
+    <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+        Verify Last Modified Time
+    </button>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <!-- Additional content can go here -->
+    </div>
+
+    <script>
+        async function getLastUpdatedTime() {
+            const username = 'FEPSFY7006446';
+            const repo = 'FY7006446';
+            const url = `https://github.com{username}/${repo}/commits?per_page=1`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json',
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
                 }
-            });
-            if (!response.ok) {
-                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+
+                const commits = await response.json();
+                if (commits && commits.length > 0) {
+                    const lastCommitDate = new Date(commits[0].commit.committer.date);
+                    document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+                    return true;
+                } else {
+                    document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error fetching the last updated time:', error);
+                document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+                return false;
             }
-            const commits = await response.json();
-            if (commits && commits.length > 0) {
-                const lastCommitDate = new Date(commits[0].commit.committer.date);
-               
-                // Displaying the time on load
-                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-            } else {
-                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-            }
-        } catch (error) {
-            console.error('Error fetching the last updated time:', error);
-            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
         }
-    }
-    // Function to verify the last update time by re-fetching it from the API
-    async function verifyLastUpdatedTime() {
-        document.getElementById('last-updated').innerText = 'Verifying...';
-        await getLastUpdatedTime();
-        alert("Last modified time has been successfully verified from GitHub API.");
-    }
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
-  </script>
-  <div style="text-align: center; margin: 30px 0;">
-    <a href="#" class="back-to-top">↑ Back to Top</a>
-  </div>
+
+        async function verifyLastUpdatedTime() {
+            document.getElementById('last-updated').innerText = 'Verifying...';
+            const isSuccess = await getLastUpdatedTime();
+            
+            if (isSuccess) {
+                alert("Last modified time has been successfully verified from GitHub API.");
+            }
+        }
+
+        window.addEventListener('load', getLastUpdatedTime);
+    </script>
+
+</body>
+</html>
+
+
+
 
 </body>
 
