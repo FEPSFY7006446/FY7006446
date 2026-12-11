@@ -188,7 +188,7 @@ by reducing harmful exhaust emissions, but switching fuels alone does not guaran
   <video src="ENG0018 Presentation.mp4" width="800" height="450" controls>
   </video>
 
-  <div id="last-updated" style="text-align: center; margin-top: 20px;">Loading last update time...</div>
+    <div id="last-updated" style="text-align: center; margin-top: 20px;">Loading last update time...</div>
 
 <!-- Verify Button -->
 <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
@@ -199,30 +199,25 @@ by reducing harmful exhaust emissions, but switching fuels alone does not guaran
     async function getLastUpdatedTime() {
         const username = 'FEPSFY7006446';
         const repo = 'FY7006446';
-        // Added ?per_page=1 to fetch only the latest commit
-        const url = `https://github.com{username}/${repo}/commits?per_page=1`;
+        const url = `https://api.github.com/repos/${username}/${repo}/commits?per_page=1`;
 
         try {
             const response = await fetch(url, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/vnd.github.v3+json',
-                }
+                headers: { 'Accept': 'application/vnd.github.v3+json' }
             });
 
             if (!response.ok) {
-                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+                throw new Error(`Error fetching data: ${response.status}`);
             }
 
             const commits = await response.json();
-            if (commits && commits.length > 0) {
+            if (commits.length > 0) {
                 const lastCommitDate = new Date(commits[0].commit.committer.date);
                 document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
                 return true;
-            } else {
-                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-                return false;
             }
+            document.getElementById('last-updated').innerText = 'No commits found in the repository.';
+            return false;
         } catch (error) {
             console.error('Error fetching the last updated time:', error);
             document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
@@ -232,22 +227,13 @@ by reducing harmful exhaust emissions, but switching fuels alone does not guaran
 
     async function verifyLastUpdatedTime() {
         document.getElementById('last-updated').innerText = 'Verifying...';
-        const isSuccess = await getLastUpdatedTime();
-        
-        // Only show the success alert if the fetch actually succeeded
-        if (isSuccess) {
+        if (await getLastUpdatedTime()) {
             alert("Last modified time has been successfully verified from GitHub API.");
         }
     }
 
-    // Use addEventListener so it doesn't overwrite other onload scripts
     window.addEventListener('load', getLastUpdatedTime);
 </script>
-
-<!-- Fixed the cut-off div tag -->
-<div style="text-align: center; margin: 30px 0;"></div>
-
-
 
 
 
